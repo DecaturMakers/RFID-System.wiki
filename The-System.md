@@ -23,8 +23,10 @@ The goal of the project is to make a reliable and secure system enabling the con
 
 ## The System:
 
-Keypad ==> Wemos <===> Pi <===> UI+Software
-             |===> Device
+Keypad ==> Wemos <===> Pi <===> UI+Software   
+  
+Device <=====||
+
    * The current system plans involves multiple modules (consisting of a Keypad and a Wemos), hooked up a device to enable/disable, like the front door, for example.
    * These devices contain a database of RFID fob codes, and so when someone tries to log in with a fob, it will let them in if the fob's code matches a database code. This action will also be stored in a log file, and a device will be enabled (like a door lock).
    * Each device communicates to the central Raspberry Pi using a secure UDP server hosted on the Pi on a separate Wifi. The Pi's job is to control and oversee each modules. Modules will empty their logs to the Pi and the Pi will update their database. 
