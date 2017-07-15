@@ -20,3 +20,14 @@ The goal of the project is to make a reliable and secure system enabling the con
   * The Pi runs Linux-based operating systems such as Raspbian (Debian tailored for the pi) and Ubuntu, making it perfect for a LAMP stack and server-based systems.
   * Additionally the Pi uses a microSD slot for storing microSD cards.
   * The Pi is an amazing all-in-one bare-bones computer (or server should I say 😉  ).
+
+## The System:
+
+Keypad ==> Wemos <===> Pi <===> UI+Software
+             |===> Device
+   * The current system plans involves multiple modules (consisting of a Keypad and a Wemos), hooked up a device to enable/disable, like the front door, for example.
+   * These devices contain a database of RFID fob codes, and so when someone tries to log in with a fob, it will let them in if the fob's code matches a database code. This action will also be stored in a log file, and a device will be enabled (like a door lock).
+   * Each device communicates to the central Raspberry Pi using a secure UDP server hosted on the Pi on a separate Wifi. The Pi's job is to control and oversee each modules. Modules will empty their logs to the Pi and the Pi will update their database. 
+   * The Pi (UDP server) can itself be controlled via a UI on a piece of software by an authorized user. This enables an administrator to enable/disable modules, as well as update the database of users by adding members, removing members, and enabling/disabling certain fobs associated with them.
+   * An important feature is the capability of each module and the Pi to work independently. Without the Pi, each module still has a local database, and will not crash because it can't connect to the Pi or the WiFi is down. Reciprocally, the Pi can save changes made by administrators to send to modules later and can indicate problems with the modules. 
+
